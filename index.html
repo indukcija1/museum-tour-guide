@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Our museum tour guide</title>
+<meta name="claude:search" content="A walking-tour guide to 14 galleries at the Art Institute of Chicago, in visiting order. Each stop has short artist biographies, key facts, interesting facts and something to look for in each painting. A visitor can jump by gallery number, show only the starred stops and tick off paintings as they see them. Bold yellow and violet museum-signage look.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Rethink+Sans:wght@600;800&display=swap" rel="stylesheet">
+<style>
+/* Colors come from Van Gogh's Bedroom: chrome yellow, pale violet, blood red */
+:root{color-scheme:light dark;--sun:#f7c91f;--on:#1d1633;--bg:light-dark(#ffffff,#17122a);--ink:light-dark(#1d1633,#f1edfb);--soft:light-dark(#574f70,#b9b1d3);--lilac:light-dark(#e3dcf7,#2a2148);--line:light-dark(#cfc6ea,#443a68);--red:light-dark(#b8261b,#ff8d7c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,.n,button{font-family:"Rethink Sans",system-ui,sans-serif}
+h1,h2,h3,h4,p{margin:0}
+a{color:inherit;text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.in{max-width:1240px;margin:auto}
+img{display:block;max-width:100%;height:auto}
+header{background:var(--sun);color:var(--on)}
+header .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,4vw,56px);align-items:center}
+header.nopic .in{grid-template-columns:1fr}
+h1{font-size:clamp(34px,5.4vw,52px);line-height:1.05;font-weight:800;text-wrap:balance}
+header p{margin-top:14px;max-width:52ch}
+header figcaption{font-size:14px;margin-top:8px}figure{margin:0}
+@media(max-width:760px){header .in{grid-template-columns:1fr}}
+#bar{position:sticky;top:0;z-index:5;background:var(--on);color:#fff;display:flex;align-items:center;gap:12px;padding:8px max(5vw,16px)}
+#bar nav{display:flex;gap:4px;overflow-x:auto;flex:1}
+#bar a{flex:none;min-width:48px;height:44px;display:grid;place-items:center;font:800 16px "Rethink Sans",sans-serif;text-decoration:none;border-radius:6px}
+#bar a:hover{background:#3c3260}#bar a.done{background:var(--sun);color:var(--on)}
+#count{flex:none;font-weight:700;font-size:15px}
+#route{background:var(--lilac)}
+#route h2,.bio h3,.end h2{font-size:clamp(24px,3vw,32px);line-height:1.1}
+.floors{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:28px clamp(20px,3vw,44px);margin-top:22px}
+.floors h3{font-size:18px;padding-bottom:8px;border-bottom:3px solid var(--ink)}
+.floors ol{list-style:none;margin:0;padding:0}
+.floors a{display:grid;grid-template-columns:62px 1fr auto;gap:10px;align-items:center;min-height:52px;padding:6px 0;text-decoration:none;border-bottom:1px solid var(--line)}
+.floors a:hover b{text-decoration:underline}
+.n{font-weight:800;font-size:26px;font-variant-numeric:tabular-nums}
+.tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+button{font-weight:600;font-size:16px;min-height:44px;padding:10px 16px;border-radius:6px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--sun);color:var(--on);border-color:var(--sun)}
+.stop{border-bottom:1px solid var(--line)}
+.sign{background:var(--sun);color:var(--on);padding:18px max(5vw,16px)}
+.sign .in{display:flex;flex-wrap:wrap;gap:4px 22px;align-items:baseline}
+.sign h2{font-size:clamp(34px,5vw,52px);line-height:1;font-weight:800}
+.sign p{font-size:17px}
+.bio{background:var(--lilac)}
+.bio .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:10px clamp(20px,4vw,56px)}
+.bio+.bio{border-top:1px solid var(--line)}
+.bio .yr{color:var(--soft);margin-top:6px}.bio p{max-width:68ch}.bio p+p{margin-top:10px}
+@media(max-width:760px){.bio .in{grid-template-columns:1fr}}
+article{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(18px,4vw,56px);max-width:1240px;margin:auto;padding:clamp(28px,4vw,52px) 0}
+article+article{border-top:1px solid var(--line)}
+.wide{display:block}.wide .pic img{width:100%}.wide .pic{margin-bottom:22px}
+.pic img{max-height:620px;width:auto}
+.away{background:var(--on);color:#fff;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:28px;min-height:210px;align-self:start}
+.away span{font-size:15px;color:#d9d1f2}.away a{font-weight:700;color:var(--sun);display:inline-flex;align-items:center;min-height:44px}
+.stop h3{font-size:clamp(25px,3.3vw,36px);line-height:1.1;text-wrap:balance}
+.by{color:var(--soft);margin-top:6px}
+.say{font-size:20px;line-height:1.4;margin-top:16px;max-width:56ch;font-weight:700}
+dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px;margin:20px 0 0;padding:14px 0;border-block:1px solid var(--line)}
+dt{font-size:14px;color:var(--soft)}dd{margin:0}
+h4{font-size:17px;margin-top:20px}
+.txt p{max-width:66ch}.wow{margin-top:4px}.txt ul{margin:4px 0 0;padding-left:1.2em;max-width:64ch}.txt li+li{margin-top:6px}
+.act{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:22px}.act a{min-height:44px;display:inline-flex;align-items:center}
+@media(max-width:760px){article{grid-template-columns:1fr}.pic img{max-height:480px}}
+.rest{background:var(--red);color:light-dark(#fff,#1d1633)}.rest h2{font-size:28px}
+.end{background:var(--lilac)}.end .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}.end p,.end ul{margin-top:12px;max-width:62ch}.end ul{padding-left:1.2em}.end li{margin-bottom:8px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<div><h1>Our Art Institute of Chicago tour</h1>
+<p>Fourteen galleries, thirteen artists and the stories worth retelling. Each painting starts with one sentence you can say out loud. Read that first, look at the painting, then come back for the rest.</p></div>
+<figure id="hero"><img src="img/28560.jpg" width="843" height="660" alt="Van Gogh's bedroom in Arles, with a yellow bed, red cover and blue walls"><figcaption>Vincent van Gogh, <i>The Bedroom</i>, 1889. You meet it at Gallery 241.</figcaption></figure>
+</div></header>
+<div id="bar"><nav aria-label="Galleries"></nav><span id="count" aria-live="polite"></span></div>
+<section id="route" class="band"><div class="in"><h2>The route for our navigator</h2><div class="floors"></div>
+<div class="tools"><button id="stars" aria-pressed="false">Show only ★ stops</button><button id="reset">Clear my ticks</button><span>Short on time or energy? The ★ stops are the ones to keep.</span></div></div></section>
+<main></main>
+<section class="band end"><div class="in">
+<div><h2>Connections to point out</h2><ul>
+<li>Mary Cassatt, the painter in Galleries 182 and 184, helped the museum buy El Greco's <i>Assumption</i> in Gallery 211.</li>
+<li>Van Gogh's <i>Self-Portrait</i> borrows its dabs of color from Seurat's <i>Grande Jatte</i>, one stop earlier.</li>
+<li>Motley painted <i>Nightlife</i> partly in answer to Hopper's <i>Nighthawks</i>, one stop earlier.</li>
+<li>Caillebotte, the painter of the rainy street, bought paintings by his friend Monet and helped with his rent.</li>
+<li>Picasso was one of the artists who brought El Greco back into fashion, about 300 years after his death.</li></ul></div>
+<div><h2>Before you go</h2><ul>
+<li>The museum's catalog listed every painting here as on view on December 23, 2026. Works do move, so check a painting's page on the day.</li>
+<li>The order follows the galleries' map positions. I couldn't check doorways or stairs, so keep the <a href="https://www.artic.edu/visit/explore-on-your-own/museum-floor-plan">floor plan</a> open.</li>
+<li><a href="https://www.artic.edu/exhibitions/10487/mary-cassatt-after-impressionism">Mary Cassatt: After Impressionism</a> is listed through January 3, 2027. The catalog doesn't name its rooms. Galleries 182 and 184 are where it places the museum's own Cassatts, so follow the exhibition signs.</li>
+<li>Check <a href="https://www.artic.edu/visit">hours and tickets</a>, especially over the holidays.</li></ul></div>
+<div><h2>Where the facts come from</h2><p>Dates, sizes, materials, galleries and most of the stories come from the <a href="https://api.artic.edu/docs/">Art Institute of Chicago's public catalog</a>, retold in shorter words. Pictures are the museum's free-to-use images. Extra details come from these pages:</p><p id="src"></p></div>
+</div></section>
+<script>
+{
+const A={
+martorell:['Bernat Martorell','Active from 1427, died 1452 · Barcelona',['Martorell was the most sought-after painter in Barcelona in his day. He made altarpieces, illustrated books and even designs for embroidery.','His style is called International Gothic: elegant figures, rich pattern and a love of tiny detail. Almost nothing is known about his life before 1427.']],
+greco:['El Greco','1541–1614 · Born in Crete, worked in Toledo, Spain',['His real name was Domenikos Theotokopoulos. "El Greco" just means "the Greek". He trained as a painter of icons on Crete, then studied in Venice and Rome before settling in Toledo for the rest of his life.','He was famously sure of himself. In a note in one of his books he wrote that Michelangelo could draw but knew nothing about color. After his death he was largely forgotten, until modern artists such as Picasso rediscovered his stretched figures and flashing colors.']],
+caillebotte:['Gustave Caillebotte','1848–1894 · Paris',['Caillebotte trained as a lawyer, then inherited a fortune at 26. He never needed to sell a painting, so he used his money to help his Impressionist friends. He paid for exhibitions and bought works by Monet, Renoir and Pissarro.','He also designed and raced yachts, grew orchids and collected stamps so seriously that his collection is now in the British Library. He left his friends\' paintings to France, which at first refused his terms.']],
+seurat:['Georges Seurat','1859–1891 · Paris',['Seurat wanted painting to work like science. He read the newest research on color and invented Pointillism: small dabs of pure color, placed side by side so your eye does the mixing.','He was 26 when he finished <i>La Grande Jatte</i> and only 31 when he died.']],
+vangogh:['Vincent van Gogh','1853–1890 · Born in the Netherlands, worked in France',['Van Gogh became an artist only in his late twenties and had about ten years to do it all. In 1886 he moved to Paris to join his brother Theo, an art dealer, and his dark colors turned bright.','In 1888 he moved south to Arles and rented the "Yellow House", hoping other artists would join him. He painted this version of <i>The Bedroom</i> the next year, while living in an asylum in Saint-Rémy. He died in 1890, aged 37.']],
+monet:['Claude Monet','1840–1926 · Paris and Giverny, France',['Monet\'s <i>Impression, Sunrise</i> gave Impressionism its name. He worked outdoors and chased one thing above all: how light changes what we see.','From the 1890s he painted in series, returning to the same subject at different hours and seasons. His last great subject was the garden he built himself at Giverny.']],
+okeeffe:['Georgia O\'Keeffe','1887–1986 · Born in Wisconsin, lived in New Mexico',['O\'Keeffe studied at the School of the Art Institute in 1905 and left after a year to recover from typhoid fever. She became famous for giant close-ups of flowers and spare desert landscapes.','She stayed loyal to Chicago. This museum gave her her first museum retrospective in 1943, and she later gave it a major group of works from the estate of her husband, photographer Alfred Stieglitz. She lived to 98.']],
+hopper:['Edward Hopper','1882–1967 · New York',['Hopper earned his living as a commercial illustrator for years before his paintings sold. His subjects are plain American places, such as diners, offices and hotel rooms, where strong light makes people look alone.','His wife, the painter Josephine "Jo" Nivison, posed for his women and kept detailed notes on his paintings.']],
+wood:['Grant Wood','1891–1942 · Iowa',['Wood worked as a silversmith in Chicago and took evening classes at the School of the Art Institute. A trip to Munich in 1928 changed him: he fell for the crisp detail of Northern Renaissance paintings.','He became a leader of Regionalism, which said American artists should paint the places and people they knew.']],
+motley:['Archibald J. Motley Jr.','1891–1981 · Born in New Orleans, lived in Chicago',['Motley grew up on the South Side and graduated from the School of the Art Institute in 1918. At a time when Black Americans were usually shown through stereotypes, he painted elegant portraits and joyful city scenes.','He was the first African American artist to have a one-person show in New York City, and he won a Guggenheim Fellowship to work in Paris. In 1980 he was honored at the White House.']],
+cassatt:['Mary Cassatt','1844–1926 · Born in Pennsylvania, lived in France',['Cassatt started art school at about 16 and settled in Paris in 1874. In 1877 Degas invited her to join the Impressionists, and she was the only American who exhibited with them.','She painted the modern lives of women: reading, bathing children, writing letters. She was also a powerful adviser who steered American collectors, and this museum, toward great art. Failing eyesight ended her painting career in her later years.']],
+modigliani:['Amedeo Modigliani','1884–1920 · Born in Livorno, Italy, worked in Paris',['Modigliani moved to Paris in 1906 and joined a circle that included Picasso. For about five years he was mainly a sculptor, and you can still feel it in his long necks, simple ovals and mask-like faces.','He was poor and often ill, and he died of tuberculosis at 35. Buyers came only afterwards. In 2015 one of his nudes sold for $170.4 million.']],
+picasso:['Pablo Picasso','1881–1973 · Born in Málaga, Spain, worked in France',['Picasso changed style again and again on purpose. In these two galleries you can watch it happen: warm Rose Period figures in 1906, Cubism from 1909, calm classical giants in 1921, distorted faces in 1931 and a mix of everything in 1959.','In 1913 the Art Institute became the first art museum in the United States to show his work.']]};
+// p: id, title, date, artist line, sentence, size, medium, joined, look for, [interesting facts], picture (1 if public domain)
+const S=[
+{g:237,f:'Floor 2: Old Masters',who:['martorell'],t:'Martorell',p:[
+[15468,'Saint George and the Dragon','1434–35','Bernat Martorell','A knight, a princess and a dragon, painted like a comic strip you could touch.','5 ft 1 in × 3 ft 3 in','Tempera on wood panel','1933','The lizards around the cave. They may be baby dragons. Then find the bones on the ground and the princess\'s parents watching from the town wall.',['Parts of it are three-dimensional. The halo, armor and dragon scales were built up with raised plaster called gesso.','For decades scholars knew the artist only as the "Master of Saint George". A contract found in Barcelona during the Spanish Civil War finally revealed his name.','It was the center of an altarpiece. Its four side panels are in the Louvre in Paris.'],1]]},
+{g:211,s:1,f:'Floor 2: Old Masters',who:['greco'],t:'El Greco',p:[
+[87479,'The Assumption of the Virgin','1577–79','El Greco','This is the painting that launched El Greco\'s career in Spain, and it is over 13 feet tall.','13 ft 3 in × 6 ft 11 in','Oil on canvas','1906','Two worlds. Below, the apostles twist and argue. Above, the angels are calm. Then find the painted slip of paper at lower right.',['That slip of paper is his signature. In Greek, it says that Domenikos Theotokopoulos, Cretan, displayed this in 1577.','Mary Cassatt, whom you meet later on this tour, urged the museum to buy it.','It was the centerpiece of his first big commission, an altarpiece for a convent church in Toledo where a noblewoman was buried. That is why its theme is death and salvation.'],1]]},
+{g:206,s:1,f:'Floor 2: Old Masters',who:[],t:'Later El Greco',p:[
+[21907,'Saint Francis Kneeling in Meditation','c. 1595–1600','El Greco','A saint thinks about death, and the painting asks you to do the same.','3 ft × 2 ft 5 in','Oil on canvas','1935','The skull, the book and the small crucifix. Each one is a clue: death, study and prayer.',['It was a bestseller. At least a dozen other El Greco versions of this composition exist.','Saint Francis was hugely popular in Toledo, the city where El Greco built his career.'],1],
+[67362,'Saint Martin and the Beggar','c. 1597–1600','El Greco','A rich young soldier shares his cloak with a man who has nothing.','3 ft 7 in × 2 ft 1 in','Oil on canvas','1949','The armor. A Roman-era saint is wearing the latest fashion of the 1590s. Toledo\'s walls are in the background.',['This is a smaller copy of his own altarpiece for a private chapel in Toledo. Small versions let him sell a famous design to more buyers.','The subject had a message. The Church was teaching that acts of charity were necessary for salvation.'],1],
+[65509,'The Feast in the House of Simon','c. 1608–14','El Greco and workshop','A late El Greco made by a team, and you can play detective about who painted what.','4 ft 8 in × 3 ft 3 in','Oil on canvas','1949','The heads around the table. Do they look like one hand painted them? The museum thinks several artists did.',['One helper was probably his son, Jorge Manuel, who helped lead the workshop.','The fantasy architecture is unlike anything else by El Greco and may have been an assistant\'s idea.'],1]]},
+{g:201,f:'Floor 2: Impressionists and after',who:['caillebotte'],t:'Caillebotte',p:[
+[20684,'Paris Street; Rainy Day','1877','Gustave Caillebotte','A snapshot of modern Paris, except it took months of planning and is almost life-size.','7 ft × 9 ft 1 in','Oil on canvas','1964','Raindrops. There aren\'t any. He tells you it is wet with umbrellas and shiny cobblestones.',['When a conservator removed old varnish and later retouching around 2013–14, the sky turned out bluer and livelier. The rain may be ending.','The crossing was a short walk from his home. It is now called Place de Dublin.','The cropped figure at the edge feels like a photograph. The couple look at something we can\'t see.'],1]]},
+{g:240,s:1,f:'Floor 2: Impressionists and after',who:['seurat'],t:'Seurat',p:[
+[27992,'A Sunday on La Grande Jatte — 1884','1884–86, border added 1888–89','Georges Seurat','An ordinary Sunday in the park, painted to feel as permanent as an ancient Greek frieze.','6 ft 10 in × 10 ft 1 in','Oil on canvas','On view here since 1924','The monkey on a leash at right. Then walk close until the people dissolve into dots, and back until they return.',['The monkey was a late addition. Seurat came back to the canvas and added figures two years after he started.','Some of his yellow paint has been turning brown since his own lifetime, so the grass was once brighter.','In 1958, on loan in New York, it was rescued when fire broke out at the Museum of Modern Art.','Cameron stares into it in <i>Ferris Bueller\'s Day Off</i>.'],1]]},
+{g:241,s:1,f:'Floor 2: Impressionists and after',who:['vangogh'],t:'Van Gogh',p:[
+[28560,'The Bedroom','1889','Vincent van Gogh','He wanted this tilting, glowing room to look like rest.','2 ft 5 in × 3 ft 1 in','Oil on canvas','1926','Pairs. Two pillows, two chairs, two portraits. Ask each other whether the room feels calm or restless.',['The walls were first violet, not blue. The museum\'s scientists found that a pink pigment had faded over time.','There are three versions. The first was damaged by a flood, so he painted this second one about a year later. The third was a gift for his mother and sister.','In a letter to Theo he listed the colors like a recipe, down to the "blood-red" bedspread.'],1],
+[80607,'Self-Portrait','1887','Vincent van Gogh','He took Seurat\'s cool, scientific dots and filled them with feeling.','16 × 13 in','Oil on artist\'s board','1954','The green eyes. Everything else flickers around them.',['It is one of at least 24 self-portraits he made in about two years in Paris.','He told Theo he would rather paint people\'s eyes than cathedrals.','You have just seen its inspiration: the dabs respond to <i>La Grande Jatte</i>.'],1]]},
+{g:243,f:'Floor 2: Impressionists and after',who:['monet'],t:'Monet',p:[
+[14624,'Stacks of Wheat (series)','1890–91','Claude Monet · six on view','Monet painted the same wheat stacks again and again because his real subject was the light.','Each about 2 ft × 3 ft','Oil on canvas','Between 1922 and 1985','The weather. Give each painting a season and a time of day before you read its label. The one pictured is <i>End of Day, Autumn</i>.',['The stacks stood just outside his farmhouse and were 15 to 20 feet high.','He worked on several canvases at once, outdoors, then adjusted the colors together in his studio.','In 1891 he hung 15 of them in one small room in Paris. The show was a sensation and a turning point in his career.','This museum has the largest group of them in the world.'],1],
+[87088,'Water Lily Pond','1900','Claude Monet','He built the garden first, then spent years painting it.','2 ft 11 in × 3 ft 4 in','Oil on canvas','1933','What is a plant and what is a reflection? The surface of the pond mixes the two.',['The Japanese-style bridge is real. Monet had it built after turning marshy ground behind his house into a pond.','It is one of 18 similar views he painted in 1899–1900.'],1]],rest:1},
+{g:249,f:'Floor 2: American art',who:['okeeffe'],t:'O\'Keeffe',p:[
+[100858,'Sky above Clouds IV','1965','Georgia O\'Keeffe','At 77, she painted the view from an airplane window at the size of a school bus.','8 ft × 24 ft','Oil on canvas','1983','How the clouds shrink toward the horizon. Stand in the middle and let it fill your whole view.',['She painted it in her garage, from six in the morning until eight or nine at night, racing to finish before the cold came.','It was too big for the doors of the San Francisco museum on its 1970 tour. It stayed in Chicago on loan for more than a decade, then joined the collection.'],0]]},
+{g:262,s:1,f:'Floor 2: American art',who:['hopper'],t:'Hopper',p:[
+[111628,'Nighthawks','1942','Edward Hopper','Four people share one bright diner, and none of them seems to be together.','2 ft 9 in × 5 ft','Oil on canvas','1942','A way in. Hopper painted no door to the street, so we stay outside looking in.',['The museum bought it for $3,000 the same year it was painted.','Hopper posed for both customers using a mirror, and his wife Jo posed for the woman in red.','A restaurant on Greenwich Avenue in New York gave him the idea, but the diner is invented.','He said that, probably without meaning to, he was painting the loneliness of a big city.'],0]]},
+{g:263,s:1,f:'Floor 2: American art',who:['wood','motley'],t:'Wood and Motley',p:[
+[6565,'American Gothic','1930','Grant Wood','Is it a tribute or a joke? People have argued about it since 1930.','2 ft 7 in × 2 ft 2 in','Oil on Beaver Board, a building panel','1930','The pitchfork. Its shape repeats in the stitching of his overalls and in the window.',['The models were his sister Nan and his dentist, Dr. Byron McKeeby.','It won a bronze medal and $300 at this museum, which then bought it.','Many people assume they are husband and wife. Wood said she is the farmer\'s daughter.','The title comes from the house. Its pointed window is in a style called Carpenter Gothic, and the real one is in Eldon, Iowa.'],0],
+[117266,'Nightlife','1943','Archibald J. Motley Jr.','A Chicago club at full volume: you can almost hear this painting.','3 ft × 4 ft','Oil on canvas','1992','The glances. Follow who is looking at whom across the room, then look for the quiet people in the crowd.',['Motley painted it partly in answer to <i>Nighthawks</i>, which had entered the museum a year before. Both explore electric light, with opposite moods.','The setting is Bronzeville, the heart of Black culture on Chicago\'s South Side.','The magenta and violet glow is deliberate. The whole picture is a study of artificial light.'],0]]},
+{g:182,s:1,f:'Floor 1: Mary Cassatt',who:['cassatt'],t:'Cassatt\'s early work',p:[
+[31816,'After the Bullfight','1873','Mary Cassatt','Before the mothers and children, Cassatt was a young traveler painting bullfighters in Spain.','3 ft 8 in × 3 ft 1 in','Oil on canvas','1969','The jacket. The face is smooth and careful, but the costume is made of quick, loose strokes.',['She signed it with the city as well as the date: "M.S.C. / Seville / 1873".','She was traveling largely on her own, which was a bold choice for a woman in the 1870s.','She mixed two heroes: Velázquez for the figure and Manet for the dashing brushwork.'],1],
+[26650,'On a Balcony','1878–79','Mary Cassatt','She is at home in her morning clothes, but she is reading the news.','2 ft 10 in × 2 ft 2 in','Oil on canvas','1938','What she is holding. It is a newspaper, not a novel, so she is connected to the wider world.',['It was in the 1880 Impressionist exhibition, only the second time Cassatt showed with the group.','The blue rail near the top is the clue that we are on a balcony.'],1]]},
+{g:184,s:1,f:'Floor 1: Mary Cassatt',who:[],t:'Cassatt after Impressionism',p:[
+[111442,'The Child\'s Bath','1893','Mary Cassatt','A small everyday moment, seen from above like a Japanese print.','3 ft 4 in × 2 ft 2 in','Oil on canvas','1910','The patterns. Count how many you can find: stripes, flowers, carpet, wallpaper.',['The floor seems to stand upright. The steep viewpoint is a lesson she took from Japanese art.','It was the first Cassatt to enter this museum\'s collection.','She painted it in the year Chicago hosted the World\'s Columbian Exposition, for which she made a mural.'],1],
+[13508,'The Letter and the color prints','1890–91','Mary Cassatt · set of ten','Ten prints that took what she loved in Japanese woodblocks and turned it into modern French life.','The Letter: 14 × 8 in','Color aquatint and drypoint','1932','The envelope at her lips in <i>The Letter</i>. Then notice how the dress and wallpaper patterns flatten the room.',['The catalog lists all ten prints of the set on view in this gallery. Find <i>Maternal Caress</i>, <i>Woman Bathing</i> and <i>In the Omnibus</i> too.','She made them for an 1891 show at the Durand-Ruel gallery in Paris, the dealer who also showed Monet\'s wheat stacks that year.'],1]]},
+{g:391,s:1,f:'Floor 3: Modern Wing',who:['modigliani','picasso'],t:'Modigliani and Picasso',p:[
+[27987,'Jacques and Berthe Lipchitz','1916','Amedeo Modigliani','A wedding portrait ordered by a friend who was really trying to help him pay the bills.','2 ft 8 in × 1 ft 9 in','Oil on canvas','1926','The name LIPCHITZ painted at the top. Then compare the two faces: which one feels warmer?',['Modigliani finished it in two days. Lipchitz persuaded him to keep working for two more weeks so he could pay him more.','The couple were the sculptor Jacques Lipchitz and the Russian poet Berthe Kitrosser.'],1],
+[27281,'Madam Pompadour','1915','Amedeo Modigliani','The grand title is a joke, and she seems to be in on it.','2 ft × 1 ft 8 in','Oil on canvas','1938','Curves that rhyme: the hat, the shoulders, the face. A stiff grid behind them holds everything still.',['The real Madame de Pompadour was the mistress of King Louis XV of France.','The sitter may be Beatrice Hastings, the English poet who was his partner then. Nobody is certain.'],1],
+[61612,'Nude with a Pitcher','Summer 1906','Pablo Picasso','A quiet figure from the last calm months before Cubism.','3 ft 4 in × 2 ft 8 in','Oil on canvas','1981','How solid and simple the body is. It is closer to a statue than to a person in motion.',['He painted it on a working holiday in Gósol, a village in the mountains of Catalonia.','The model was apparently Fernande Olivier, his partner at the time.','It used to be called <i>Girl with a Pitcher</i>. The title was changed in 1990.'],0],
+[11294,'Half-Length Female Nude','Autumn 1906','Pablo Picasso','Her face has turned into a mask, and modern art is about to change.','2 ft 8 in × 2 ft 1 in','Oil on canvas','1959','The difference between the face and the body. The face is sharper and more angular.',['The mask-like face comes from his interest in ancient Iberian sculpture and non-Western art.','He painted it just after coming home from Gósol, the year before his breakthrough toward Cubism.'],0],
+[58625,'Head of a Woman','Summer 1909','Pablo Picasso','He is showing you the front and the back of her head at once.','2 ft × 1 ft 8 in','Oil on canvas','1940','Her bun. You shouldn\'t be able to see it from the front. The still life behind her is painted far more normally.',['The model is Fernande Olivier again. Compare her with <i>Nude with a Pitcher</i>, three years earlier.','It belonged to the writer Gertrude Stein and her brother Leo. A photograph from 1914–15 shows it on her study wall.','Back in Paris that autumn, he turned the idea into a sculpture of her head.'],0],
+[111060,'Daniel-Henry Kahnweiler','Autumn 1910','Pablo Picasso','It looks like shattered glass, but there is a man in a suit in there.','3 ft 4 in × 2 ft 5 in','Oil on canvas','1948','Four clues, from top to bottom: a wave of hair, the knot of a tie, a watch chain and clasped hands.',['Kahnweiler may have sat for it as many as 30 times.','He was Picasso\'s dealer. He introduced him to Georges Braque and later wrote a book explaining Cubism.'],0],
+[109260,'Man with a Pipe','1915','Pablo Picasso','Cubism gets colorful, and funny.','4 ft 3 in × 2 ft 11 in','Oil on canvas','1952','The mustache. Start there and build the rest of the man from the patchwork around him.',['He painted it during the First World War. Friends such as Braque had gone to fight, while Picasso, a Spaniard, stayed in Paris.','Some areas are covered in dots, a playful echo of the Pointillism you saw at the Seurat stop.'],0]]},
+{g:394,s:1,f:'Floor 3: Modern Wing',who:[],t:'Picasso, 1921 to 1959',p:[
+[109275,'Mother and Child','1921','Pablo Picasso','The man who broke figures apart now makes them as solid as marble.','4 ft 8 in × 5 ft 8 in','Oil on canvas','1954','Her hands and feet. They are huge, like those of an ancient statue.',['It came from his own life. His first son, Paolo, was born that year.','A trip to Rome in 1917 to design for the Ballets Russes had filled his head with ancient art.','There was once a man in the picture, dangling a fish over the child. Picasso cut him out. In 1968 he gave that strip to the museum, which had owned the main painting since 1954.'],0],
+[79072,'Still Life','February 4, 1922','Pablo Picasso','There is a second painting hiding under this one.','2 ft 8 in × 3 ft 4 in','Oil on canvas','1953','Lines and flat shapes. See which objects on the table you can name.',['X-rays and infrared images revealed a different still life underneath, turned sideways, with a vase and a glass. The museum\'s team published the find in 2020.','Gertrude Stein owned this one too.','He dated it to the exact day.'],0],
+[75315,'Figure','1927','Pablo Picasso','A body reduced to a riddle, from the years when the Surrealists admired him.','3 ft 3 in × 2 ft 8 in','Oil and chalk on canvas','1951','Which part is which? Each of you say what you see before you compare. The museum\'s catalog offers no explanation.',['It is not signed.','André Breton, the leader of Surrealism, helped a young painter named Gordon Onslow-Ford buy it from Picasso in 1940. He didn\'t receive it until 1948.'],0],
+[5357,'The Red Armchair','December 16, 1931','Pablo Picasso','One face, two views: she looks at you and away from you at once.','4 ft 4 in × 3 ft 3 in','Oil and Ripolin house paint on panel','1957','The face. Cover half of it with your hand and you get a profile. Uncover it and she faces you.',['The model is Marie-Thérèse Walter. Picasso was married to someone else, and the double face may hint at his double life.','He mixed in Ripolin, an ordinary house paint. That is why the black lines look so smooth next to the rough yellow.'],0],
+[23968,'Nude under a Pine Tree','January 20, 1959','Pablo Picasso','At 77, he put all his old styles into one giant figure.','6 ft 4 in × 9 ft 2 in','Oil on canvas','1965','The ground beneath her. Older painters gave their nudes a soft couch. He gave her rocks.',['It answers the reclining nudes of the Spanish master Francisco de Goya.','The flattened face recalls his Cubism, and the colors recall his classical paintings of the 1920s. Compare it with <i>Mother and Child</i> in this room.','He and O\'Keeffe were the same age, 77, when they made their giant paintings on this tour.'],0]]}];
+const SRC=[['Cassatt, The Met','https://www.metmuseum.org/essays/mary-stevenson-cassatt-1844-1926'],['El Greco, WTTW','https://news.wttw.com/2020/03/05/10-things-know-about-el-greco-including-his-brazen-offer-repaint-sistine-chapel'],['Martorell, Museu Nacional d\'Art de Catalunya','https://historiesdelgotic.museunacional.cat/en/obres/the-other-story-of-saint-george/'],['Rainy Day conservation, Art Institute','https://www.artic.edu/articles/463/still-a-paris-street-but-a-less-rainy-day'],['Caillebotte, Wikipedia','https://en.wikipedia.org/wiki/Gustave_Caillebotte'],['La Grande Jatte, Mental Floss','https://www.mentalfloss.com/article/63510/15-things-you-might-not-know-about-sunday-la-grande-jatte-1884'],['The Bedroom versions, Art Institute','https://archive.artic.edu/van-gogh-bedrooms/about-paintings'],['The Bedroom walls, Science Friday','https://www.sciencefriday.com/articles/van-goghs-bedroom-walls-werent-always-blue/'],['Nighthawks, Wikipedia','https://en.wikipedia.org/wiki/Nighthawks_(Hopper)'],['American Gothic, Wikipedia','https://en.wikipedia.org/wiki/American_Gothic'],['Motley, Wikipedia','https://en.wikipedia.org/wiki/Archibald_Motley'],['Modigliani, Wikipedia','https://en.wikipedia.org/wiki/Amedeo_Modigliani'],['Nude with a Pitcher, AMICA','https://amica.davidrumsey.com/amico49593-5946.html'],['Man with a Pipe, pablopicasso.org','https://www.pablopicasso.org/man-with-a-pipe.jsp'],['Mother and Child fragment, Time Out','https://www.timeout.com/chicago/art/the-art-institute-of-chicago-celebrates-picasso'],['Still Life discovery, Artnet','https://news.artnet.com/art-world/picasso-still-life-1896526']];
+const D=/*DIMS*/{"15468": [843, 1351], "87479": [843, 1612], "21907": [843, 1055], "67362": [843, 1475], "65509": [843, 1204], "20684": [843, 655], "27992": [843, 565], "28560": [843, 660], "80607": [843, 1074], "14624": [843, 548], "87088": [843, 750], "31816": [843, 1076], "26650": [843, 1097], "111442": [843, 1279], "13508": [843, 1223], "27987": [843, 1264], "27281": [843, 1035]}/*END*/;
+const $=q=>document.querySelector(q),all=S.flatMap(s=>s.p.map(p=>p[0])),K='aic-tour-seen';
+let seen=new Set();try{seen=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch{}
+const url=i=>'https://www.artic.edu/artworks/'+i;
+const bio=k=>{const[n,y,t]=A[k];return`<div class="band bio"><div class="in"><div><h3>${n}</h3><p class="yr">${y}</p></div><div>${t.map(x=>`<p>${x}</p>`).join('')}</div></div></div>`};
+const card=([i,t,d,by,say,size,med,got,look,wow,pd])=>{const m=D[i];return`<article class="${m&&m[0]/m[1]>1.35?'wide':''}">${m?`<div class="pic"><img src="img/${i}.jpg" width="${m[0]}" height="${m[1]}" alt="${t.replace(/"/g,'&quot;')}, ${by}" loading="lazy"></div>`:`<div class="away"><span>${pd?'See this one full screen on the museum\'s site.':'The museum\'s catalog doesn\'t list this one as free to reuse, so see its picture on the museum\'s site.'}</span><a href="${url(i)}">Open the picture</a></div>`}
+<div class="txt"><h3>${t}</h3><p class="by">${by}, ${d}</p><p class="say">${say}</p>
+<h4>Look for</h4><p class="wow">${look}</p>
+<h4>Interesting facts</h4><ul>${wow.map(w=>`<li>${w}</li>`).join('')}</ul>
+<dl><div><dt>Made</dt><dd>${d}</dd></div><div><dt>Size</dt><dd>${size}</dd></div><div><dt>Made with</dt><dd>${med}</dd></div><div><dt>Joined the museum</dt><dd>${got}</dd></div></dl>
+<div class="act"><button data-i="${i}" id="seen-${i}"></button><a href="${url(i)}">Museum page</a></div></div></article>`};
+const floors=[...new Set(S.map(s=>s.f))];
+$('.floors').innerHTML=floors.map(f=>`<div><h3>${f}</h3><ol>${S.filter(s=>s.f===f).map(s=>`<li data-s="${s.s||0}"><a href="#g${s.g}"><span class="n">${s.g}</span><b>${s.t}</b><span>${s.s?'<span role="img" aria-label="Must see">★</span>':''}</span></a></li>`).join('')}</ol></div>`).join('');
+$('#bar nav').innerHTML=S.map(s=>`<a href="#g${s.g}" data-s="${s.s||0}" data-g="${s.g}">${s.g}</a>`).join('');
+$('main').innerHTML=S.map((s,n)=>`<section class="stop" id="g${s.g}" data-s="${s.s||0}"><div class="sign"><div class="in"><h2>Gallery ${s.g}</h2><p>${s.t}${s.s?' ★':''}. Stop ${n+1} of ${S.length}, ${s.f.split(':')[0].toLowerCase()}.</p></div></div>${s.who.map(bio).join('')}<div style="padding-inline:max(5vw,16px)">${s.p.map(card).join('')}</div></section>${s.rest?'<section class="band rest"><div class="in"><h2>Take a break here</h2><p>You are halfway. Sit down, get a coffee and each retell your favorite painting so far in one sentence.</p></div></section>':''}`).join('');
+$('#src').innerHTML=SRC.map(([n,u])=>`<a href="${u}">${n}</a>`).join(' · ');
+const paint=()=>{document.querySelectorAll('[data-i]').forEach(b=>{const on=seen.has(+b.dataset.i);b.setAttribute('aria-pressed',on);b.textContent=on?'Seen it ✓':'Mark as seen'});
+S.forEach(s=>$(`#bar [data-g="${s.g}"]`).classList.toggle('done',s.p.every(p=>seen.has(p[0]))));
+$('#count').textContent=`${all.filter(i=>seen.has(i)).length} of ${all.length} seen`;try{localStorage.setItem(K,JSON.stringify([...seen]))}catch{}};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b){const i=+b.dataset.i;seen.has(i)?seen.delete(i):seen.add(i);paint()}});
+$('#reset').onclick=()=>{seen.clear();paint()};
+$('#stars').onclick=e=>{const on=e.target.getAttribute('aria-pressed')!=='true';e.target.setAttribute('aria-pressed',on);document.querySelectorAll('[data-s="0"],.rest').forEach(x=>x.hidden=on)};
+if(!D[28560]){$('#hero').remove();$('header').classList.add('nopic')}
+paint();
+if(location.hash)document.querySelector(location.hash)?.scrollIntoView();
+}
+</script>
+</body>
+</html>
